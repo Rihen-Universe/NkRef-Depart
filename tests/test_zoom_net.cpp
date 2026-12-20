@@ -1,14 +1,19 @@
-// tests/test_zoom_net.cpp
-// Test initial du manque : l'image devient floue quand on zoome fort.
-// Echoue tant que le mode de rendu net au fort zoom n'est pas ajoute dans NkRef.
+// tests/test_zoom_net.cpp : teste la VRAIE règle utilisée par main.cpp.
+#include "NkRef/NkRefNet.h"
 
 int main() {
-    float facteurZoom = 4.0f;
-    float seuilZoomNet = 2.0f;
-    bool renduNetActif = false;
+    float scale = 1.0f, zoom = 1.0f;
+    if (nkref::RenduNetActif(scale, zoom)) return 1;   // normal : pas net
 
-    if (facteurZoom >= seuilZoomNet && !renduNetActif) {
-        return 1;
-    }
+    const float zoomAvant = zoom;
+    zoom = 4.0f;
+    if (!nkref::RenduNetActif(scale, zoom)) return 2;  // fort zoom : net
+
+    zoom = zoomAvant;                                  // annuler
+    if (nkref::RenduNetActif(scale, zoom)) return 3;
+
+    zoom = 4.0f;                                       // rétablir
+    if (!nkref::RenduNetActif(scale, zoom)) return 4;
+
     return 0;
 }

@@ -10,7 +10,13 @@ echo 1. Compilation des tests
 echo ==========================================
 
 REM Adapte les chemins -I selon l'emplacement de ton kit Nkentseu si necessaire
-clang++ -std=c++17 -fno-exceptions -fno-rtti -Isrc -Isrc/NkRef -Itests tests\test_zoom_net.cpp -o tests\build\test_zoom_net.exe
+for %%F in (tests\test_*.cpp) do (
+    clang++ -std=c++17 -fno-exceptions -fno-rtti -Isrc %%F -o tests\build\%%~nF.exe
+    if errorlevel 1 (
+        echo [ERREUR COMPILATION] %%F
+        exit /b 1
+    )
+)
 if errorlevel 1 (
     echo [ERREUR COMPILATION] tests\test_zoom_net.cpp
     exit /b 1
